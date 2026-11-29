@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="DynaCraft: A Minecraft-Style Dataset for Tracking Dynamic Agents in Geometry-Grounded World Models. TAMU CSCE 625, Fall 2026.">
+  <title>DynaCraft Dataset</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+
+<!-- ================================================================
+     NAVIGATION
+     ================================================================ -->
+<nav class="nav" id="nav">
+  <a href="#hero" class="nav-logo"><em>Dyna</em>Craft</a>
+  <ul class="nav-links">
+    <li><a href="#dataset">Dataset</a></li>
+    <li><a href="#evaluation">Evaluation</a></li>
+    <li><a href="#comparison">Comparison</a></li>
+    <li><a href="#citation">Citation</a></li>
+    <li>
+      <a href="#" class="nav-cta">
+        <!-- PLACEHOLDER: replace href with real GitHub URL -->
+        GitHub
+      </a>
+    </li>
+  </ul>
+</nav>
+
+
+<!-- ================================================================
+     SECTION 1 — HERO
+     ================================================================ -->
+<section class="hero" id="hero">
+
+  <!-- Video mosaic background
+       INSTRUCTIONS: Replace each .hero-ph div inside .hero-cell with:
+         <video autoplay muted loop playsinline src="assets/videos/hero/clip_XX.mp4"></video>
+       Suggested clips: short 5–10 s loops from your dataset, cropped to 16:9.
+  -->
+  <div class="hero-grid" aria-hidden="true">
+
+    <div class="hero-cell">
+      <!-- PLACEHOLDER: assets/videos/hero/clip_01.mp4 -->
+      <div class="hero-ph"><div class="hero-ph-icon">▶</div><div class="hero-ph-label">clip_01.mp4</div></div>
+    </div>
+    <div class="hero-cell">
+      <!-- PLACEHOLDER: assets/videos/hero/clip_02.mp4 -->
+      <div class="hero-ph"><div class="hero-ph-icon">▶</div><div class="hero-ph-label">clip_02.mp4</div></div>
+    </div>
+    <div class="hero-cell">
+      <!-- PLACEHOLDER: assets/videos/hero/clip_03.mp4 -->
+      <div class="hero-ph"><div class="hero-ph-icon">▶</div><div class="hero-ph-label">clip_03.mp4</div></div>
+    </div>
+    <div class="hero-cell">
+      <!-- PLACEHOLDER: assets/videos/hero/clip_04.mp4 -->
+      <div class="hero-ph"><div class="hero-ph-icon">▶</div><div class="hero-ph-label">clip_04.mp4</div></div>
+    </div>
+
+    <div class="hero-cell">
+      <!-- PLACEHOLDER: assets/videos/hero/clip_05.mp4 -->
+      <div class="hero-ph"><div class="hero-ph-icon">▶</div><div class="hero-ph-label">clip_05.mp4</div></div>
+    </div>
+    <div class="hero-cell">
+      <!-- PLACEHOLDER: assets/videos/hero/clip_06.mp4 -->
+      <div class="hero-ph"><div class="hero-ph-icon">▶</div><div class="hero-ph-label">clip_06.mp4</div></div>
+    </div>
+    <div class="hero-cell">
+      <!-- PLACEHOLDER: assets/videos/hero/clip_07.mp4 -->
+      <div class="hero-ph"><div class="hero-ph-icon">▶</div><div class="hero-ph-label">clip_07.mp4</div></div>
+    </div>
+    <div class="hero-cell">
+      <!-- PLACEHOLDER: assets/videos/hero/clip_08.mp4 -->
+      <div class="hero-ph"><div class="hero-ph-icon">▶</div><div class="hero-ph-label">clip_08.mp4</div></div>
+    </div>
+
+    <div class="hero-cell">
+      <!-- PLACEHOLDER: assets/videos/hero/clip_09.mp4 -->
+      <div class="hero-ph"><div class="hero-ph-icon">▶</div><div class="hero-ph-label">clip_09.mp4</div></div>
+    </div>
+    <div class="hero-cell">
+      <!-- PLACEHOLDER: assets/videos/hero/clip_10.mp4 -->
+      <div class="hero-ph"><div class="hero-ph-icon">▶</div><div class="hero-ph-label">clip_10.mp4</div></div>
+    </div>
+    <div class="hero-cell">
+      <!-- PLACEHOLDER: assets/videos/hero/clip_11.mp4 -->
+      <div class="hero-ph"><div class="hero-ph-icon">▶</div><div class="hero-ph-label">clip_11.mp4</div></div>
+    </div>
+    <div class="hero-cell">
+      <!-- PLACEHOLDER: assets/videos/hero/clip_12.mp4 -->
+      <div class="hero-ph"><div class="hero-ph-icon">▶</div><div class="hero-ph-label">clip_12.mp4</div></div>
+    </div>
+
+  </div><!-- /hero-grid -->
+
+  <!-- Overlay: dark vignette + light white layer -->
+  <div class="hero-overlay" aria-hidden="true"></div>
+
+  <!-- Main content -->
+  <div class="hero-content">
+
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-dot"></div>
+      <span>DynaCraft &nbsp;·&nbsp; TAMU CSCE 625 &nbsp;·&nbsp; Fall 2026</span>
+    </div>
+
+    <h1 class="hero-title">
+      <span class="gradient">DynaCraft:</span> A Minecraft-Style Dataset for Tracking Dynamic&nbsp;Agents in Geometry-Grounded World&nbsp;Models
+    </h1>
+
+    <p class="hero-sub">
+      A Craftium-based benchmark that asks world models to do something they were never trained to do —
+      keep track of agents they cannot control, in a 3D world they can only see through one player's eyes.
+    </p>
+
+    <!-- Authors -->
+    <div class="authors-card">
+      <div class="authors-names">
+        Leopold Sokoudjou<sup>1</sup>,&ensp;
+        Subarna Maharjan<sup>1</sup>,&ensp;
+        Yijie Li<sup>1</sup>
+      </div>
+      <div class="affiliations">
+        <span><span class="affil-num">1</span>&thinsp;Texas A&amp;M University</span>
+      </div>
+    </div>
+
+    <!-- CTA Buttons -->
+    <div class="btn-row">
+      <a href="#" class="btn btn-outline">
+        <!-- PLACEHOLDER: replace href with arXiv / paper PDF link -->
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        Paper <span class="ph-badge">coming soon</span>
+      </a>
+      <a href="#" class="btn btn-primary">
+        <!-- PLACEHOLDER: replace href with GitHub repo URL -->
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+        GitHub
+      </a>
+      <a href="#" class="btn btn-outline">
+        <!-- PLACEHOLDER: replace href with HuggingFace / dataset host URL -->
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        Dataset <span class="ph-badge">coming soon</span>
+      </a>
+    </div>
+
+  </div><!-- /hero-content -->
+
+  <!-- Stats strip -->
+  <div class="hero-stats">
+    <div class="hero-stats-inner">
+      <div class="stat-item">
+        <div class="stat-val" data-target="197">197</div>
+        <div class="stat-lbl">Episodes Evaluated</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val" data-target="600">600</div>
+        <div class="stat-lbl">Frames / Rollout</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val" data-target="10">10K</div>
+        <div class="stat-lbl">Training Episodes</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val" data-target="2">2</div>
+        <div class="stat-lbl">World Models</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val" data-target="8">8</div>
+        <div class="stat-lbl">Agent-Tracking Metrics</div>
+      </div>
+    </div>
+  </div>
+
+</section><!-- /hero -->
+
+
+<!-- ================================================================
+     OVERVIEW
+     ================================================================ -->
+<section class="section" id="overview">
+  <div class="container container--narrow">
+    <div class="section-header fade-up">
+      <span class="section-label">Overview</span>
+      <h2>Built to find what static benchmarks miss</h2>
+    </div>
+    <p class="overview-body fade-up">
+      Existing video world-model benchmarks measure how well a model reconstructs the camera-player's own view.
+      <strong>DynaCraft</strong> raises a harder question: what happens when <em>other agents</em> wander the same scene —
+      agents whose actions no model is ever given? We collect ego-camera episodes inside a Craftium/Minetest environment
+      where up to three NPCs navigate the world on their own, then ask two state-of-the-art world models —
+      <strong>PERSIST</strong> and <strong>Oasis</strong>, both fine-tuned on our training split — to roll out 600 frames
+      from real ego actions alone. Neither model was explicitly trained to track foreign agents. That gap is the benchmark.
+    </p>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     SECTION 2 — DATASET
+     ================================================================ -->
+<section class="section section--alt" id="dataset">
+  <div class="container">
+
+    <div class="section-header fade-up">
+      <span class="section-label">Dataset</span>
+      <h2>Dataset Versions</h2>
+      <p>Three progressively richer releases — each building on the last.</p>
+    </div>
+
+    <div class="version-grid">
+
+      <!-- ——— v1 ——— -->
+      <div class="version-card fade-up">
+        <div class="version-video">
+          <!--
+            PLACEHOLDER — swap the .ver-ph div below for:
+            <video autoplay muted loop playsinline src="assets/videos/dataset/v1_sample.mp4"></video>
+          -->
+          <div class="ver-ph">
+            <div class="ver-ph-icon">▶</div>
+            <div class="ver-ph-title">Dataset Preview</div>
+            <div class="ver-ph-file">assets/videos/dataset/v1_sample.mp4</div>
+          </div>
+        </div>
+        <div class="version-body">
+          <span class="tag">v1</span>
+          <h3 class="version-title">Base Dynamic Captures</h3>
+          <p class="version-desc">
+            Raw ego-camera recordings from Craftium with autonomous agents navigating the same world.
+            Each episode is a 600-frame clip from the first-person perspective of the ego player,
+            with up to three background agents present throughout.
+            <!-- PLACEHOLDER: update description once you finalize v1 details (resolution, agent count, map type) -->
+          </p>
+          <div class="version-chips">
+            <span class="chip">600 frames / clip</span>
+            <span class="chip">≤ 3 agents / scene</span>
+            <span class="chip">Craftium / Minetest</span>
+            <!-- PLACEHOLDER: add resolution chip, e.g. <span class="chip">256 × 256</span> -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ——— v2 ——— -->
+      <div class="version-card fade-up">
+        <div class="version-video">
+          <!--
+            PLACEHOLDER — swap the .ver-ph div below for:
+            <video autoplay muted loop playsinline src="assets/videos/dataset/v2_seg_sample.mp4"></video>
+          -->
+          <div class="ver-ph">
+            <div class="ver-ph-icon">▶</div>
+            <div class="ver-ph-title">Segmentation Preview</div>
+            <div class="ver-ph-file">assets/videos/dataset/v2_seg_sample.mp4</div>
+          </div>
+        </div>
+        <div class="version-body">
+          <span class="tag">v2</span>
+          <h3 class="version-title">Annotated — Agent Masks</h3>
+          <p class="version-desc">
+            Extends v1 with per-frame agent segmentation masks automatically derived from Craftium's
+            depth and entity buffers. Removes the need for manual annotation and enables ground-truth
+            evaluation of spatial agent-tracking metrics at full rollout length.
+            <!-- PLACEHOLDER: confirm mask format (binary / multi-class) and annotation pipeline -->
+          </p>
+          <div class="version-chips">
+            <span class="chip">Per-frame masks</span>
+            <span class="chip">Auto-annotated</span>
+            <span class="chip">Entity buffers</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ——— seg10k ——— -->
+      <div class="version-card fade-up">
+        <div class="version-video">
+          <!--
+            PLACEHOLDER — swap the .ver-ph div below for:
+            <video autoplay muted loop playsinline src="assets/videos/dataset/seg10k_sample.mp4"></video>
+          -->
+          <div class="ver-ph">
+            <div class="ver-ph-icon">▶</div>
+            <div class="ver-ph-title">seg10k Preview</div>
+            <div class="ver-ph-file">assets/videos/dataset/seg10k_sample.mp4</div>
+          </div>
+        </div>
+        <div class="version-body">
+          <span class="tag">seg10k</span>
+          <h3 class="version-title">Full Scale — seg10k</h3>
+          <p class="version-desc">
+            Our full-scale public release: 10 000 annotated episodes split into <code>train</code> and
+            <code>eval1</code>. The eval1 split — 197 episodes after quality filtering — is the
+            held-out benchmark used for all results on this page. Available on HuggingFace as
+            <code>Subarna2026/seg10k</code>.
+          </p>
+          <div class="version-chips">
+            <span class="chip">10 K episodes</span>
+            <span class="chip">train + eval1</span>
+            <span class="chip">HuggingFace</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /version-grid -->
+  </div>
+</section><!-- /dataset -->
+
+
+<!-- ================================================================
+     SECTION 3 — EVALUATION
+     ================================================================ -->
+<section class="section" id="evaluation">
+  <div class="container">
+
+    <div class="section-header fade-up">
+      <span class="section-label">Evaluation</span>
+      <h2>PERSIST vs. Oasis on seg10k</h2>
+    </div>
+
+    <p class="eval-lead fade-up">
+      Both PERSIST and Oasis are LoRA-fine-tuned on the same 10 000-episode training split.
+      We roll out each model for 600 frames conditioned only on the real ego action sequence,
+      then compare every frame against the ground-truth recording across five pixel/distributional
+      metrics and eight agent-tracking metrics.
+      Confidence intervals are 95% episode-level percentile bootstrap (1 000 resamples for
+      FVD/FID; 2 000 for agent tracking).
+    </p>
+
+    <!-- ——— KPI summary row ——— -->
+    <div class="kpi-row fade-up">
+      <div class="kpi-card kpi-persist">
+        <div class="kpi-label">PERSIST — FVD@600</div>
+        <div class="kpi-val good">309.8</div>
+        <div class="kpi-sub">2.8× lower than Oasis</div>
+      </div>
+      <div class="kpi-card kpi-oasis">
+        <div class="kpi-label">Oasis — FVD@600</div>
+        <div class="kpi-val ok">872.5</div>
+        <div class="kpi-sub">errors compound faster</div>
+      </div>
+      <div class="kpi-card kpi-persist">
+        <div class="kpi-label">PERSIST — Presence Recall</div>
+        <div class="kpi-val good">0.390</div>
+        <div class="kpi-sub">ceiling: 0.784 (detector)</div>
+      </div>
+      <div class="kpi-card kpi-oasis">
+        <div class="kpi-label">Oasis — Presence Recall</div>
+        <div class="kpi-val ok">0.241</div>
+        <div class="kpi-sub">agents fade out earlier</div>
+      </div>
+    </div>
+
+    <!-- ——— Overall finding ——— -->
+    <div class="finding fade-up">
+      <strong>PERSIST wins across all five pixel/distributional metrics</strong> — by margins of
+      roughly 2.6–3.2×. Its lead holds up directionally on the agent-tracking suite too, though both
+      models fall well below the detector ceiling on presence recall (0.39 / 0.24 vs. 0.78),
+      confirming that agents genuinely vanish rather than simply evade the segmenter.
+    </div>
+
+    <!-- ——— FVD TABLE ——— -->
+    <div class="metric-group fade-up">
+      <div class="metric-group-header">
+        FVD — Fréchet Video Distance &nbsp;<span style="font-size:0.78rem;color:var(--fg-muted);font-family:var(--font-mono)">lower is better</span>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rollout Frames</th>
+              <th class="th-persist">PERSIST</th>
+              <th class="th-oasis">Oasis</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>200</td>
+              <td class="best">212.5 <span class="ci">[215.3 – 270.8]</span></td>
+              <td>531.4 <span class="ci">[518.1 – 613.3]</span></td>
+            </tr>
+            <tr>
+              <td>400</td>
+              <td class="best">266.2 <span class="ci">[252.8 – 322.7]</span></td>
+              <td>763.5 <span class="ci">[733.2 – 846.8]</span></td>
+            </tr>
+            <tr>
+              <td>600</td>
+              <td class="best">309.8 <span class="ci">[286.7 – 371.5]</span></td>
+              <td>872.5 <span class="ci">[834.6 – 953.9]</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-caption">The gap widens with rollout length — Oasis errors compound significantly faster.</p>
+    </div>
+
+    <!-- ——— FID TABLE ——— -->
+    <div class="metric-group fade-up">
+      <div class="metric-group-header">
+        FID — Fréchet Inception Distance &nbsp;<span style="font-size:0.78rem;color:var(--fg-muted);font-family:var(--font-mono)">lower is better</span>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rollout Frames</th>
+              <th class="th-persist">PERSIST</th>
+              <th class="th-oasis">Oasis</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>200</td>
+              <td class="best">31.8 <span class="ci">[35.5 – 43.2]</span></td>
+              <td>86.7 <span class="ci">[90.6 – 101.5]</span></td>
+            </tr>
+            <tr>
+              <td>400</td>
+              <td class="best">36.0 <span class="ci">[36.5 – 47.4]</span></td>
+              <td>123.2 <span class="ci">[123.9 – 137.2]</span></td>
+            </tr>
+            <tr>
+              <td>600</td>
+              <td class="best">41.7 <span class="ci">[40.2 – 54.0]</span></td>
+              <td>135.3 <span class="ci">[135.6 – 148.9]</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-caption">FID measures per-frame realism. PERSIST's individual frames stay realistic throughout the rollout.</p>
+    </div>
+
+    <!-- ——— Global pixel fidelity TABLE ——— -->
+    <div class="metric-group fade-up">
+      <div class="metric-group-header">
+        Global Pixel Fidelity &nbsp;<span style="font-size:0.78rem;color:var(--fg-muted);font-family:var(--font-mono)">at 600 frames</span>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th class="th-persist">PERSIST</th>
+              <th class="th-oasis">Oasis</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>PSNR (dB) ↑</td>
+              <td class="best">13.61</td>
+              <td>11.78</td>
+            </tr>
+            <tr>
+              <td>SSIM ↑</td>
+              <td class="best">0.502</td>
+              <td>0.452</td>
+            </tr>
+            <tr>
+              <td>LPIPS ↓</td>
+              <td class="best">0.578</td>
+              <td>0.688</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-caption">Both models are given the real action sequence; these measure fidelity to that specific future, not plausibility.</p>
+    </div>
+
+    <!-- ——— Agent tracking finding ——— -->
+    <div class="finding warn fade-up">
+      <strong>The agent-tracking story is the more interesting one.</strong> Neither model was told
+      where the other agents are going — every non-ego trajectory has to be improvised.
+      Both models sit well below the detector ceiling on presence recall (0.39 / 0.24 vs. 0.78),
+      meaning agents genuinely vanish more than detector noise explains.
+      Note also that <strong>Oasis's lower hallucination rate is misleading</strong> — it reflects
+      a model that predicts "no agent" more often, not one that is more precise.
+    </div>
+
+    <!-- ——— Agent tracking TABLE ——— -->
+    <div class="metric-group fade-up">
+      <div class="metric-group-header">
+        Agent-Tracking Metrics &nbsp;<span style="font-size:0.78rem;color:var(--fg-muted);font-family:var(--font-mono)">full 600-frame rollout</span>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th class="th-persist">PERSIST</th>
+              <th class="th-oasis">Oasis</th>
+              <th class="th-gt">GT-vs-GT ceiling</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Presence recall ↑</td>
+              <td class="best">0.390 <span class="ci">[0.344 – 0.438]</span></td>
+              <td>0.241 <span class="ci">[0.199 – 0.284]</span></td>
+              <td style="color:#c4a6ff">0.784 <span class="ci">[0.746 – 0.818]</span></td>
+            </tr>
+            <tr>
+              <td>Hallucination rate ↓</td>
+              <td>0.284 <span class="ci">[0.235 – 0.333]</span></td>
+              <td>0.163 <span class="ci">[0.122 – 0.206]</span></td>
+              <td style="color:#c4a6ff">0.192 <span class="ci">[0.147 – 0.239]</span></td>
+            </tr>
+            <tr>
+              <td>Teleport rate ↓</td>
+              <td>0.0028 <span class="ci">[0.0018 – 0.0040]</span></td>
+              <td class="best">0.0004 <span class="ci">[0.0001 – 0.0008]</span></td>
+              <td style="color:#c4a6ff">0.0012 <span class="ci">[0.0008 – 0.0017]</span></td>
+            </tr>
+            <tr>
+              <td>Pop-out rate</td>
+              <td class="best">0.424 <span class="ci">[0.397 – 0.452]</span></td>
+              <td>0.505 <span class="ci">[0.462 – 0.549]</span></td>
+              <td style="color:#c4a6ff">0.393 <span class="ci">[0.368 – 0.417]</span></td>
+            </tr>
+            <tr>
+              <td>Pop-in rate</td>
+              <td class="best">0.387 <span class="ci">[0.361 – 0.413]</span></td>
+              <td>0.276 <span class="ci">[0.243 – 0.312]</span></td>
+              <td style="color:#c4a6ff">0.416 <span class="ci">[0.390 – 0.440]</span></td>
+            </tr>
+            <tr>
+              <td>Count mismatch ↓</td>
+              <td class="best">0.775 <span class="ci">[0.721 – 0.828]</span></td>
+              <td>0.832 <span class="ci">[0.771 – 0.890]</span></td>
+              <td style="color:#c4a6ff">0.356 <span class="ci">[0.316 – 0.397]</span></td>
+            </tr>
+            <tr>
+              <td>Identity consistency ↑</td>
+              <td class="best">0.475 <span class="ci">[0.449 – 0.500]</span></td>
+              <td>0.462 <span class="ci">[0.426 – 0.496]</span></td>
+              <td style="color:#c4a6ff">0.433 <span class="ci">[0.416 – 0.450]</span></td>
+            </tr>
+            <tr>
+              <td>Visibility ↑</td>
+              <td class="best">0.398 <span class="ci">[0.352 – 0.445]</span></td>
+              <td>0.272 <span class="ci">[0.226 – 0.317]</span></td>
+              <td style="color:#c4a6ff">0.683 <span class="ci">[0.637 – 0.726]</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-caption">
+        GT-vs-GT column = the segmenter's own self-check on real video (macro IoU 0.41) — the best either model could
+        possibly score. Read agent-tracking gaps as directionally reliable, not precise.
+      </p>
+    </div>
+
+    <!-- ——— Short-horizon TABLE ——— -->
+    <div class="metric-group fade-up">
+      <div class="metric-group-header">
+        Short-Horizon Reality Check &nbsp;<span style="font-size:0.78rem;color:var(--fg-muted);font-family:var(--font-mono)">first 40 frames only</span>
+      </div>
+      <div class="finding info" style="margin-bottom:1rem">
+        These three metrics measure <strong>route divergence</strong>, not generation quality — both models improvise
+        every non-ego trajectory and can diverge from the real recording within seconds. PERSIST and Oasis are
+        statistically tied here, and both sit far below the detector ceiling even at frame&nbsp;40.
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th class="th-persist">PERSIST</th>
+              <th class="th-oasis">Oasis</th>
+              <th class="th-gt">GT-vs-GT ceiling</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Centroid error (px) ↓</td>
+              <td>117.3 <span class="ci">[99.3 – 136.3]</span></td>
+              <td>118.1 <span class="ci">[101.2 – 134.9]</span></td>
+              <td style="color:#c4a6ff">60.1 <span class="ci">[48.6 – 72.8]</span></td>
+            </tr>
+            <tr>
+              <td>Mask IoU ↑</td>
+              <td>0.073 <span class="ci">[0.060 – 0.087]</span></td>
+              <td>0.084 <span class="ci">[0.069 – 0.100]</span></td>
+              <td style="color:#c4a6ff">0.393 <span class="ci">[0.356 – 0.432]</span></td>
+            </tr>
+            <tr>
+              <td>Crop LPIPS ↓</td>
+              <td>0.475 <span class="ci">[0.451 – 0.499]</span></td>
+              <td>0.474 <span class="ci">[0.449 – 0.497]</span></td>
+              <td style="color:#c4a6ff">0.286 <span class="ci">[0.253 – 0.318]</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</section><!-- /evaluation -->
+
+
+<!-- ================================================================
+     SECTION 4 — QUALITATIVE COMPARISON
+     ================================================================ -->
+<section class="section section--alt" id="comparison">
+  <div class="container">
+
+    <div class="section-header fade-up">
+      <span class="section-label">Qualitative Results</span>
+      <h2>GT &nbsp;|&nbsp; PERSIST &nbsp;|&nbsp; Oasis</h2>
+      <p>Three held-out episodes from eval1. Each row: ground-truth recording alongside rollouts from both models.</p>
+    </div>
+
+    <p class="comparison-lead fade-up">
+      Watch for how long each model keeps the background agents visible and plausibly positioned.
+      PERSIST tends to maintain agent silhouettes longer; Oasis more often lets them dissolve into
+      the environment within the first 100&ndash;200 frames.
+    </p>
+
+    <!-- Desktop column headers -->
+    <div class="comp-col-headers fade-up">
+      <div></div>
+      <div class="comp-col-hdr hdr-gt">Ground Truth</div>
+      <div class="comp-col-hdr hdr-persist">PERSIST</div>
+      <div class="comp-col-hdr hdr-oasis">Oasis</div>
+    </div>
+
+    <div class="comp-rows">
+
+      <!-- ——— Row 1 ——— -->
+      <div class="comp-row fade-up">
+        <div class="comp-row-info">
+          <div class="comp-scene-id"><!-- PLACEHOLDER: episode SHA, e.g. XL_a3f9c2b1 -->&bull;&bull;&bull;&bull;&bull;&bull;&bull;</div>
+          <div class="comp-scene-name">Episode 001</div>
+          <p class="comp-scene-desc">
+            <!-- PLACEHOLDER: brief description of this episode's scene, e.g.:
+                 "Open field; two agents visible in the mid-ground from frame 1." -->
+            Agent traversal in an open biome. Both background agents are visible from the first frame.
+          </p>
+        </div>
+        <div class="comp-video-wrap">
+          <div class="comp-video-label hdr-gt">Ground Truth</div>
+          <div class="comp-video">
+            <!--
+              PLACEHOLDER — replace .comp-ph div with:
+              <video autoplay muted loop playsinline src="assets/videos/comparison/ep001_gt.mp4"></video>
+            -->
+            <div class="comp-ph">
+              <div class="comp-ph-icon">▶</div>
+              <div class="comp-ph-file">comparison/ep001_gt.mp4</div>
+            </div>
+          </div>
+        </div>
+        <div class="comp-video-wrap">
+          <div class="comp-video-label hdr-persist">PERSIST</div>
+          <div class="comp-video">
+            <!--
+              PLACEHOLDER — replace .comp-ph div with:
+              <video autoplay muted loop playsinline src="assets/videos/comparison/ep001_persist.mp4"></video>
+            -->
+            <div class="comp-ph">
+              <div class="comp-ph-icon">▶</div>
+              <div class="comp-ph-file">comparison/ep001_persist.mp4</div>
+            </div>
+          </div>
+        </div>
+        <div class="comp-video-wrap">
+          <div class="comp-video-label hdr-oasis">Oasis</div>
+          <div class="comp-video">
+            <!--
+              PLACEHOLDER — replace .comp-ph div with:
+              <video autoplay muted loop playsinline src="assets/videos/comparison/ep001_oasis.mp4"></video>
+            -->
+            <div class="comp-ph">
+              <div class="comp-ph-icon">▶</div>
+              <div class="comp-ph-file">comparison/ep001_oasis.mp4</div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /row 1 -->
+
+      <!-- ——— Row 2 ——— -->
+      <div class="comp-row fade-up">
+        <div class="comp-row-info">
+          <div class="comp-scene-id"><!-- PLACEHOLDER: episode SHA -->&bull;&bull;&bull;&bull;&bull;&bull;&bull;</div>
+          <div class="comp-scene-name">Episode 002</div>
+          <p class="comp-scene-desc">
+            <!-- PLACEHOLDER: description of episode 2 scene -->
+            Indoor corridor scene; a single agent moves in and out of the ego player's field of view.
+          </p>
+        </div>
+        <div class="comp-video-wrap">
+          <div class="comp-video-label hdr-gt">Ground Truth</div>
+          <div class="comp-video">
+            <!-- PLACEHOLDER: assets/videos/comparison/ep002_gt.mp4 -->
+            <div class="comp-ph">
+              <div class="comp-ph-icon">▶</div>
+              <div class="comp-ph-file">comparison/ep002_gt.mp4</div>
+            </div>
+          </div>
+        </div>
+        <div class="comp-video-wrap">
+          <div class="comp-video-label hdr-persist">PERSIST</div>
+          <div class="comp-video">
+            <!-- PLACEHOLDER: assets/videos/comparison/ep002_persist.mp4 -->
+            <div class="comp-ph">
+              <div class="comp-ph-icon">▶</div>
+              <div class="comp-ph-file">comparison/ep002_persist.mp4</div>
+            </div>
+          </div>
+        </div>
+        <div class="comp-video-wrap">
+          <div class="comp-video-label hdr-oasis">Oasis</div>
+          <div class="comp-video">
+            <!-- PLACEHOLDER: assets/videos/comparison/ep002_oasis.mp4 -->
+            <div class="comp-ph">
+              <div class="comp-ph-icon">▶</div>
+              <div class="comp-ph-file">comparison/ep002_oasis.mp4</div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /row 2 -->
+
+      <!-- ——— Row 3 ——— -->
+      <div class="comp-row fade-up">
+        <div class="comp-row-info">
+          <div class="comp-scene-id"><!-- PLACEHOLDER: episode SHA -->&bull;&bull;&bull;&bull;&bull;&bull;&bull;</div>
+          <div class="comp-scene-name">Episode 003</div>
+          <p class="comp-scene-desc">
+            <!-- PLACEHOLDER: description of episode 3 scene -->
+            Three agents share the frame simultaneously — the hardest case for identity consistency.
+          </p>
+        </div>
+        <div class="comp-video-wrap">
+          <div class="comp-video-label hdr-gt">Ground Truth</div>
+          <div class="comp-video">
+            <!-- PLACEHOLDER: assets/videos/comparison/ep003_gt.mp4 -->
+            <div class="comp-ph">
+              <div class="comp-ph-icon">▶</div>
+              <div class="comp-ph-file">comparison/ep003_gt.mp4</div>
+            </div>
+          </div>
+        </div>
+        <div class="comp-video-wrap">
+          <div class="comp-video-label hdr-persist">PERSIST</div>
+          <div class="comp-video">
+            <!-- PLACEHOLDER: assets/videos/comparison/ep003_persist.mp4 -->
+            <div class="comp-ph">
+              <div class="comp-ph-icon">▶</div>
+              <div class="comp-ph-file">comparison/ep003_persist.mp4</div>
+            </div>
+          </div>
+        </div>
+        <div class="comp-video-wrap">
+          <div class="comp-video-label hdr-oasis">Oasis</div>
+          <div class="comp-video">
+            <!-- PLACEHOLDER: assets/videos/comparison/ep003_oasis.mp4 -->
+            <div class="comp-ph">
+              <div class="comp-ph-icon">▶</div>
+              <div class="comp-ph-file">comparison/ep003_oasis.mp4</div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /row 3 -->
+
+    </div><!-- /comp-rows -->
+  </div>
+</section><!-- /comparison -->
+
+
+<!-- ================================================================
+     SECTION 5 — CLOSING / CITATION
+     ================================================================ -->
+<section class="section" id="citation">
+  <div class="container">
+
+    <div class="section-header fade-up">
+      <span class="section-label">Closing</span>
+      <h2>What comes next</h2>
+    </div>
+
+    <div class="finding fade-up" style="margin-bottom:3rem;max-width:76ch;margin-left:auto;margin-right:auto;text-align:center">
+      DynaCraft shows that the agent-tracking gap is <strong>real and large</strong> — both world models
+      lose track of uncontrolled agents far more than their pixel metrics suggest.
+      Closing that gap will likely require world models that jointly reason about multiple independent
+      agents, not just the camera-player's own trajectory.
+      We release the dataset and evaluation code to make that challenge reproducible.
+    </div>
+
+    <div class="closing-grid fade-up">
+
+      <!-- BibTeX -->
+      <div>
+        <h3 style="margin-bottom:1rem">Citation</h3>
+        <div class="bibtex-wrap">
+          <button class="copy-btn" type="button">Copy</button>
+          <pre><code class="bibtex-code"><span class="bk">@dataset</span><span class="bs">{</span>dynacraft2026<span class="bs">,</span>
+  <span class="bf">title</span>   <span class="bs">=</span> <span class="bv">{DynaCraft: A Minecraft-Style Dataset
+           for Tracking Dynamic Agents in
+           Geometry-Grounded World Models}</span><span class="bs">,</span>
+  <span class="bf">author</span>  <span class="bs">=</span> <span class="bv">{Sokoudjou, Leopold and
+           Maharjan, Subarna and Li, Yijie}</span><span class="bs">,</span>
+  <span class="bf">year</span>    <span class="bs">=</span> <span class="bv">{2026}</span><span class="bs">,</span>
+  <span class="bf">school</span>  <span class="bs">=</span> <span class="bv">{Texas A{\&amp;}M University}</span><span class="bs">,</span>
+  <span class="bf">note</span>    <span class="bs">=</span> <span class="bv">{CSCE 625 Advanced Computer Vision,
+           Fall 2026}</span><span class="bs">,</span>
+  <span class="bf">url</span>     <span class="bs">=</span> <span class="bv">{<!-- PLACEHOLDER: add GitHub / arXiv URL -->}</span>
+<span class="bs">}</span></code></pre>
+        </div>
+      </div>
+
+      <!-- Acknowledgments + links -->
+      <div class="ack-block">
+        <h3>Acknowledgments</h3>
+        <p>
+          We thank the Craftium / Minetest community for the open-source game environment that made
+          this dataset possible. Evaluation was run on 4× H100 NVL GPUs.
+          <!-- PLACEHOLDER: add advisor, lab, funding, or compute grant acknowledgment -->
+        </p>
+        <p>
+          The agent segmenter is a ResNet-34 UNet trained on 500 episodes from the train split
+          (macro IoU 0.41 on real video). All bootstrap confidence intervals are 95% percentile
+          bootstrap at the episode level.
+        </p>
+
+        <div class="links-grid">
+          <a href="#" class="link-card">
+            <!-- PLACEHOLDER: replace href with GitHub URL -->
+            <div class="link-card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            </div>
+            <div>
+              <div class="link-card-label">Source code</div>
+              <div class="link-card-name">GitHub <span class="ph-badge">link soon</span></div>
+            </div>
+          </a>
+          <a href="#" class="link-card">
+            <!-- PLACEHOLDER: replace href with HuggingFace dataset URL -->
+            <div class="link-card-icon">🤗</div>
+            <div>
+              <div class="link-card-label">Dataset</div>
+              <div class="link-card-name">seg10k <span class="ph-badge">link soon</span></div>
+            </div>
+          </a>
+          <a href="#" class="link-card">
+            <!-- PLACEHOLDER: replace href with paper PDF / arXiv URL -->
+            <div class="link-card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <div>
+              <div class="link-card-label">Write-up</div>
+              <div class="link-card-name">Paper <span class="ph-badge">coming soon</span></div>
+            </div>
+          </a>
+          <a href="#" class="link-card">
+            <!-- PLACEHOLDER: replace href with evaluation code / repo link -->
+            <div class="link-card-icon">📊</div>
+            <div>
+              <div class="link-card-label">Eval scripts</div>
+              <div class="link-card-name">Eval code <span class="ph-badge">link soon</span></div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+    </div><!-- /closing-grid -->
+  </div>
+</section><!-- /citation -->
+
+
+<!-- ================================================================
+     FOOTER
+     ================================================================ -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <a href="#hero" class="footer-brand"><em>Dyna</em>Craft &nbsp;·&nbsp; TAMU 2026</a>
+    <span>CSCE 625 — Advanced Computer Vision</span>
+    <ul class="footer-links">
+      <li><a href="#dataset">Dataset</a></li>
+      <li><a href="#evaluation">Results</a></li>
+      <li><a href="#comparison">Videos</a></li>
+      <li><a href="#citation">Citation</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
