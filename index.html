@@ -281,48 +281,46 @@
 
     <div class="section-header fade-up">
       <span class="section-label">Evaluation</span>
-      <h2>PERSIST vs. Oasis on seg10k</h2>
+      <h2>Three Baselines on DynaCraft eval1</h2>
+      <p>New world, seen creatures — best per metric in bold.</p>
     </div>
 
     <p class="eval-lead fade-up">
-      Both PERSIST and Oasis are LoRA-fine-tuned on the same 10 000-episode training split.
-      We roll out each model for 600 frames conditioned only on the real ego action sequence,
-      then compare every frame against the ground-truth recording across five pixel/distributional
-      metrics and eight agent-tracking metrics.
-      Confidence intervals are 95% episode-level percentile bootstrap (1 000 resamples for
-      FVD/FID; 2 000 for agent tracking).
+      We evaluate three world models — Matrix-Game 3.5, PERSIST, and Oasis — each fine-tuned on
+      the same training split of seg10k. Every model rolls out 600 frames conditioned only on the
+      real ego action sequence; we compare every frame against the ground-truth recording across
+      five pixel and distributional metrics.
     </p>
 
     <!-- ——— KPI summary row ——— -->
     <div class="kpi-row fade-up">
+      <div class="kpi-card kpi-matrix">
+        <div class="kpi-label">Matrix-Game 3.5 — FVD@600</div>
+        <div class="kpi-val" style="color:var(--accent3)">133.3</div>
+        <div class="kpi-sub">best across all models</div>
+      </div>
       <div class="kpi-card kpi-persist">
         <div class="kpi-label">PERSIST — FVD@600</div>
-        <div class="kpi-val good">309.8</div>
-        <div class="kpi-sub">2.8× lower than Oasis</div>
+        <div class="kpi-val good">309.9</div>
+        <div class="kpi-sub">2.3× worse than Matrix-Game</div>
       </div>
       <div class="kpi-card kpi-oasis">
         <div class="kpi-label">Oasis — FVD@600</div>
-        <div class="kpi-val ok">872.5</div>
-        <div class="kpi-sub">errors compound faster</div>
+        <div class="kpi-val ok">872.8</div>
+        <div class="kpi-sub">6.6× worse than Matrix-Game</div>
       </div>
-      <div class="kpi-card kpi-persist">
-        <div class="kpi-label">PERSIST — Presence Recall</div>
-        <div class="kpi-val good">0.390</div>
-        <div class="kpi-sub">ceiling: 0.784 (detector)</div>
-      </div>
-      <div class="kpi-card kpi-oasis">
-        <div class="kpi-label">Oasis — Presence Recall</div>
-        <div class="kpi-val ok">0.241</div>
-        <div class="kpi-sub">agents fade out earlier</div>
+      <div class="kpi-card kpi-matrix">
+        <div class="kpi-label">Matrix-Game 3.5 — PSNR</div>
+        <div class="kpi-val" style="color:var(--accent3)">13.66</div>
+        <div class="kpi-sub">best per-frame fidelity</div>
       </div>
     </div>
 
     <!-- ——— Overall finding ——— -->
     <div class="finding fade-up">
-      <strong>PERSIST wins across all five pixel/distributional metrics</strong> — by margins of
-      roughly 2.6–3.2×. Its lead holds up directionally on the agent-tracking suite too, though both
-      models fall well below the detector ceiling on presence recall (0.39 / 0.24 vs. 0.78),
-      confirming that agents genuinely vanish rather than simply evade the segmenter.
+      <strong>Matrix-Game 3.5 leads on every metric</strong> — its FVD@600 is 2.3× lower than
+      PERSIST and 6.6× lower than Oasis. The advantage is consistent across FID, PSNR, SSIM,
+      and LPIPS, confirming a clear quality gap on this dynamic-agent benchmark.
     </div>
 
     <!-- ——— FVD TABLE ——— -->
@@ -335,6 +333,7 @@
           <thead>
             <tr>
               <th>Rollout Frames</th>
+              <th class="th-matrix">Matrix-Game 3.5</th>
               <th class="th-persist">PERSIST</th>
               <th class="th-oasis">Oasis</th>
             </tr>
@@ -342,23 +341,26 @@
           <tbody>
             <tr>
               <td>200</td>
-              <td class="best">212.5 <span class="ci">[215.3 – 270.8]</span></td>
-              <td>531.4 <span class="ci">[518.1 – 613.3]</span></td>
+              <td class="best">107.8</td>
+              <td>212.6</td>
+              <td>531.6</td>
             </tr>
             <tr>
               <td>400</td>
-              <td class="best">266.2 <span class="ci">[252.8 – 322.7]</span></td>
-              <td>763.5 <span class="ci">[733.2 – 846.8]</span></td>
+              <td class="best">118.7</td>
+              <td>266.3</td>
+              <td>763.8</td>
             </tr>
             <tr>
               <td>600</td>
-              <td class="best">309.8 <span class="ci">[286.7 – 371.5]</span></td>
-              <td>872.5 <span class="ci">[834.6 – 953.9]</span></td>
+              <td class="best">133.3</td>
+              <td>309.9</td>
+              <td>872.8</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p class="tbl-caption">The gap widens with rollout length — Oasis errors compound significantly faster.</p>
+      <p class="tbl-caption">The gap widens with rollout length — errors compound faster for weaker models.</p>
     </div>
 
     <!-- ——— FID TABLE ——— -->
@@ -371,6 +373,7 @@
           <thead>
             <tr>
               <th>Rollout Frames</th>
+              <th class="th-matrix">Matrix-Game 3.5</th>
               <th class="th-persist">PERSIST</th>
               <th class="th-oasis">Oasis</th>
             </tr>
@@ -378,23 +381,26 @@
           <tbody>
             <tr>
               <td>200</td>
-              <td class="best">31.8 <span class="ci">[35.5 – 43.2]</span></td>
-              <td>86.7 <span class="ci">[90.6 – 101.5]</span></td>
+              <td class="best">29.0</td>
+              <td>34.8</td>
+              <td>87.4</td>
             </tr>
             <tr>
               <td>400</td>
-              <td class="best">36.0 <span class="ci">[36.5 – 47.4]</span></td>
-              <td>123.2 <span class="ci">[123.9 – 137.2]</span></td>
+              <td class="best">28.5</td>
+              <td>38.8</td>
+              <td>123.6</td>
             </tr>
             <tr>
               <td>600</td>
-              <td class="best">41.7 <span class="ci">[40.2 – 54.0]</span></td>
-              <td>135.3 <span class="ci">[135.6 – 148.9]</span></td>
+              <td class="best">29.3</td>
+              <td>44.6</td>
+              <td>136.0</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p class="tbl-caption">FID measures per-frame realism. PERSIST's individual frames stay realistic throughout the rollout.</p>
+      <p class="tbl-caption">FID measures per-frame realism. Matrix-Game 3.5 stays remarkably stable across the full rollout.</p>
     </div>
 
     <!-- ——— Global pixel fidelity TABLE ——— -->
@@ -407,6 +413,7 @@
           <thead>
             <tr>
               <th>Metric</th>
+              <th class="th-matrix">Matrix-Game 3.5</th>
               <th class="th-persist">PERSIST</th>
               <th class="th-oasis">Oasis</th>
             </tr>
@@ -414,150 +421,26 @@
           <tbody>
             <tr>
               <td>PSNR (dB) ↑</td>
-              <td class="best">13.61</td>
-              <td>11.78</td>
+              <td class="best">13.66</td>
+              <td>13.58</td>
+              <td>11.76</td>
             </tr>
             <tr>
               <td>SSIM ↑</td>
-              <td class="best">0.502</td>
-              <td>0.452</td>
+              <td class="best">0.514</td>
+              <td>0.497</td>
+              <td>0.450</td>
             </tr>
             <tr>
               <td>LPIPS ↓</td>
-              <td class="best">0.578</td>
-              <td>0.688</td>
+              <td class="best">0.516</td>
+              <td>0.577</td>
+              <td>0.687</td>
             </tr>
           </tbody>
         </table>
       </div>
       <p class="tbl-caption">Both models are given the real action sequence; these measure fidelity to that specific future, not plausibility.</p>
-    </div>
-
-    <!-- ——— Agent tracking finding ——— -->
-    <div class="finding warn fade-up">
-      <strong>The agent-tracking story is the more interesting one.</strong> Neither model was told
-      where the other agents are going — every non-ego trajectory has to be improvised.
-      Both models sit well below the detector ceiling on presence recall (0.39 / 0.24 vs. 0.78),
-      meaning agents genuinely vanish more than detector noise explains.
-      Note also that <strong>Oasis's lower hallucination rate is misleading</strong> — it reflects
-      a model that predicts "no agent" more often, not one that is more precise.
-    </div>
-
-    <!-- ——— Agent tracking TABLE ——— -->
-    <div class="metric-group fade-up">
-      <div class="metric-group-header">
-        Agent-Tracking Metrics &nbsp;<span style="font-size:0.78rem;color:var(--fg-muted);font-family:var(--font-mono)">full 600-frame rollout</span>
-      </div>
-      <div class="tbl-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Metric</th>
-              <th class="th-persist">PERSIST</th>
-              <th class="th-oasis">Oasis</th>
-              <th class="th-gt">GT-vs-GT ceiling</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Presence recall ↑</td>
-              <td class="best">0.390 <span class="ci">[0.344 – 0.438]</span></td>
-              <td>0.241 <span class="ci">[0.199 – 0.284]</span></td>
-              <td style="color:#c4a6ff">0.784 <span class="ci">[0.746 – 0.818]</span></td>
-            </tr>
-            <tr>
-              <td>Hallucination rate ↓</td>
-              <td>0.284 <span class="ci">[0.235 – 0.333]</span></td>
-              <td>0.163 <span class="ci">[0.122 – 0.206]</span></td>
-              <td style="color:#c4a6ff">0.192 <span class="ci">[0.147 – 0.239]</span></td>
-            </tr>
-            <tr>
-              <td>Teleport rate ↓</td>
-              <td>0.0028 <span class="ci">[0.0018 – 0.0040]</span></td>
-              <td class="best">0.0004 <span class="ci">[0.0001 – 0.0008]</span></td>
-              <td style="color:#c4a6ff">0.0012 <span class="ci">[0.0008 – 0.0017]</span></td>
-            </tr>
-            <tr>
-              <td>Pop-out rate</td>
-              <td class="best">0.424 <span class="ci">[0.397 – 0.452]</span></td>
-              <td>0.505 <span class="ci">[0.462 – 0.549]</span></td>
-              <td style="color:#c4a6ff">0.393 <span class="ci">[0.368 – 0.417]</span></td>
-            </tr>
-            <tr>
-              <td>Pop-in rate</td>
-              <td class="best">0.387 <span class="ci">[0.361 – 0.413]</span></td>
-              <td>0.276 <span class="ci">[0.243 – 0.312]</span></td>
-              <td style="color:#c4a6ff">0.416 <span class="ci">[0.390 – 0.440]</span></td>
-            </tr>
-            <tr>
-              <td>Count mismatch ↓</td>
-              <td class="best">0.775 <span class="ci">[0.721 – 0.828]</span></td>
-              <td>0.832 <span class="ci">[0.771 – 0.890]</span></td>
-              <td style="color:#c4a6ff">0.356 <span class="ci">[0.316 – 0.397]</span></td>
-            </tr>
-            <tr>
-              <td>Identity consistency ↑</td>
-              <td class="best">0.475 <span class="ci">[0.449 – 0.500]</span></td>
-              <td>0.462 <span class="ci">[0.426 – 0.496]</span></td>
-              <td style="color:#c4a6ff">0.433 <span class="ci">[0.416 – 0.450]</span></td>
-            </tr>
-            <tr>
-              <td>Visibility ↑</td>
-              <td class="best">0.398 <span class="ci">[0.352 – 0.445]</span></td>
-              <td>0.272 <span class="ci">[0.226 – 0.317]</span></td>
-              <td style="color:#c4a6ff">0.683 <span class="ci">[0.637 – 0.726]</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="tbl-caption">
-        GT-vs-GT column = the segmenter's own self-check on real video (macro IoU 0.41) — the best either model could
-        possibly score. Read agent-tracking gaps as directionally reliable, not precise.
-      </p>
-    </div>
-
-    <!-- ——— Short-horizon TABLE ——— -->
-    <div class="metric-group fade-up">
-      <div class="metric-group-header">
-        Short-Horizon Reality Check &nbsp;<span style="font-size:0.78rem;color:var(--fg-muted);font-family:var(--font-mono)">first 40 frames only</span>
-      </div>
-      <div class="finding info" style="margin-bottom:1rem">
-        These three metrics measure <strong>route divergence</strong>, not generation quality — both models improvise
-        every non-ego trajectory and can diverge from the real recording within seconds. PERSIST and Oasis are
-        statistically tied here, and both sit far below the detector ceiling even at frame&nbsp;40.
-      </div>
-      <div class="tbl-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Metric</th>
-              <th class="th-persist">PERSIST</th>
-              <th class="th-oasis">Oasis</th>
-              <th class="th-gt">GT-vs-GT ceiling</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Centroid error (px) ↓</td>
-              <td>117.3 <span class="ci">[99.3 – 136.3]</span></td>
-              <td>118.1 <span class="ci">[101.2 – 134.9]</span></td>
-              <td style="color:#c4a6ff">60.1 <span class="ci">[48.6 – 72.8]</span></td>
-            </tr>
-            <tr>
-              <td>Mask IoU ↑</td>
-              <td>0.073 <span class="ci">[0.060 – 0.087]</span></td>
-              <td>0.084 <span class="ci">[0.069 – 0.100]</span></td>
-              <td style="color:#c4a6ff">0.393 <span class="ci">[0.356 – 0.432]</span></td>
-            </tr>
-            <tr>
-              <td>Crop LPIPS ↓</td>
-              <td>0.475 <span class="ci">[0.451 – 0.499]</span></td>
-              <td>0.474 <span class="ci">[0.449 – 0.497]</span></td>
-              <td style="color:#c4a6ff">0.286 <span class="ci">[0.253 – 0.318]</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
     </div>
 
   </div>
@@ -577,9 +460,10 @@
     </div>
 
     <p class="comparison-lead fade-up">
-      Watch for how long each model keeps the background agents visible and plausibly positioned.
-      PERSIST tends to maintain agent silhouettes longer; Oasis more often lets them dissolve into
-      the environment within the first 100&ndash;200 frames.
+      Three held-out episodes from eval1. Watch how each model handles background agents it was
+      never told about. Matrix-Game 3.5 produces the most coherent world; PERSIST maintains
+      agent silhouettes longer than Oasis, which tends to let them dissolve within the first
+      100&ndash;200 frames.
     </p>
 
     <!-- Desktop column headers -->
