@@ -1,0 +1,7 @@
+name = "dynacraft-webpage"
+compatibility_date = "2024-11-01"
+workers_dev = true
+
+[site]
+bucket = "./"
+exclude = [".git", "node_modules"]
