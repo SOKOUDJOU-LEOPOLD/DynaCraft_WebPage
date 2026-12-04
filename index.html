@@ -171,104 +171,60 @@
 
     <div class="section-header fade-up">
       <span class="section-label">Dataset</span>
-      <h2>Dataset Versions</h2>
-      <p>Three progressively richer releases — each building on the last.</p>
+      <h2>Ground Truth Episodes</h2>
+      <p>12 representative clips from the seg10k eval1 split — raw ego-camera footage with autonomous agents.</p>
     </div>
 
-    <div class="version-grid">
-
-      <!-- ——— v1 ——— -->
-      <div class="version-card fade-up">
-        <div class="version-video">
-          <!--
-            PLACEHOLDER — swap the .ver-ph div below for:
-            <video autoplay muted loop playsinline src="assets/videos/dataset/v1_sample.mp4"></video>
-          -->
-          <div class="ver-ph">
-            <div class="ver-ph-icon">▶</div>
-            <div class="ver-ph-title">Dataset Preview</div>
-            <div class="ver-ph-file">assets/videos/dataset/v1_sample.mp4</div>
-          </div>
-        </div>
-        <div class="version-body">
-          <span class="tag">v1</span>
-          <h3 class="version-title">Base Dynamic Captures</h3>
-          <p class="version-desc">
-            Raw ego-camera recordings from Craftium with autonomous agents navigating the same world.
-            Each episode is a 600-frame clip from the first-person perspective of the ego player,
-            with up to three background agents present throughout.
-            <!-- PLACEHOLDER: update description once you finalize v1 details (resolution, agent count, map type) -->
-          </p>
-          <div class="version-chips">
-            <span class="chip">600 frames / clip</span>
-            <span class="chip">≤ 3 agents / scene</span>
-            <span class="chip">Craftium / Minetest</span>
-            <!-- PLACEHOLDER: add resolution chip, e.g. <span class="chip">256 × 256</span> -->
-          </div>
-        </div>
+    <div class="episode-grid">
+      <div class="episode-card fade-up">
+        <div class="episode-video"><video autoplay muted loop playsinline src="https://pub-3944f87b3d6f44ecbc8424a1952446f6.r2.dev/dataset/d1.mp4"></video></div>
+        <div class="episode-label">Episode 01</div>
       </div>
-
-      <!-- ——— v2 ——— -->
-      <div class="version-card fade-up">
-        <div class="version-video">
-          <!--
-            PLACEHOLDER — swap the .ver-ph div below for:
-            <video autoplay muted loop playsinline src="assets/videos/dataset/v2_seg_sample.mp4"></video>
-          -->
-          <div class="ver-ph">
-            <div class="ver-ph-icon">▶</div>
-            <div class="ver-ph-title">Segmentation Preview</div>
-            <div class="ver-ph-file">assets/videos/dataset/v2_seg_sample.mp4</div>
-          </div>
-        </div>
-        <div class="version-body">
-          <span class="tag">v2</span>
-          <h3 class="version-title">Annotated — Agent Masks</h3>
-          <p class="version-desc">
-            Extends v1 with per-frame agent segmentation masks automatically derived from Craftium's
-            depth and entity buffers. Removes the need for manual annotation and enables ground-truth
-            evaluation of spatial agent-tracking metrics at full rollout length.
-            <!-- PLACEHOLDER: confirm mask format (binary / multi-class) and annotation pipeline -->
-          </p>
-          <div class="version-chips">
-            <span class="chip">Per-frame masks</span>
-            <span class="chip">Auto-annotated</span>
-            <span class="chip">Entity buffers</span>
-          </div>
-        </div>
+      <div class="episode-card fade-up">
+        <div class="episode-video"><video autoplay muted loop playsinline src="https://pub-3944f87b3d6f44ecbc8424a1952446f6.r2.dev/dataset/d2.mp4"></video></div>
+        <div class="episode-label">Episode 02</div>
       </div>
-
-      <!-- ——— seg10k ——— -->
-      <div class="version-card fade-up">
-        <div class="version-video">
-          <!--
-            PLACEHOLDER — swap the .ver-ph div below for:
-            <video autoplay muted loop playsinline src="assets/videos/dataset/seg10k_sample.mp4"></video>
-          -->
-          <div class="ver-ph">
-            <div class="ver-ph-icon">▶</div>
-            <div class="ver-ph-title">seg10k Preview</div>
-            <div class="ver-ph-file">assets/videos/dataset/seg10k_sample.mp4</div>
-          </div>
-        </div>
-        <div class="version-body">
-          <span class="tag">seg10k</span>
-          <h3 class="version-title">Full Scale — seg10k</h3>
-          <p class="version-desc">
-            Our full-scale public release: 10 000 annotated episodes split into <code>train</code> and
-            <code>eval1</code>. The eval1 split — 197 episodes after quality filtering — is the
-            held-out benchmark used for all results on this page. Available on HuggingFace as
-            <code>Subarna2026/seg10k</code>.
-          </p>
-          <div class="version-chips">
-            <span class="chip">10 K episodes</span>
-            <span class="chip">train + eval1</span>
-            <span class="chip">HuggingFace</span>
-          </div>
-        </div>
+      <div class="episode-card fade-up">
+        <div class="episode-video"><video autoplay muted loop playsinline src="https://pub-3944f87b3d6f44ecbc8424a1952446f6.r2.dev/dataset/d3.mp4"></video></div>
+        <div class="episode-label">Episode 03</div>
       </div>
-
-    </div><!-- /version-grid -->
+      <div class="episode-card fade-up">
+        <div class="episode-video"><video autoplay muted loop playsinline src="https://pub-3944f87b3d6f44ecbc8424a1952446f6.r2.dev/dataset/d4.mp4"></video></div>
+        <div class="episode-label">Episode 04</div>
+      </div>
+      <div class="episode-card fade-up">
+        <div class="episode-video"><video autoplay muted loop playsinline src="https://pub-3944f87b3d6f44ecbc8424a1952446f6.r2.dev/dataset/d5.mp4"></video></div>
+        <div class="episode-label">Episode 05</div>
+      </div>
+      <div class="episode-card fade-up">
+        <div class="episode-video"><video autoplay muted loop playsinline src="https://pub-3944f87b3d6f44ecbc8424a1952446f6.r2.dev/dataset/d6.mp4"></video></div>
+        <div class="episode-label">Episode 06</div>
+      </div>
+      <div class="episode-card fade-up">
+        <div class="episode-video"><video autoplay muted loop playsinline src="https://pub-3944f87b3d6f44ecbc8424a1952446f6.r2.dev/dataset/d7.mp4"></video></div>
+        <div class="episode-label">Episode 07</div>
+      </div>
+      <div class="episode-card fade-up">
+        <div class="episode-video"><video autoplay muted loop playsinline src="https://pub-3944f87b3d6f44ecbc8424a1952446f6.r2.dev/dataset/d8.mp4"></video></div>
+        <div class="episode-label">Episode 08</div>
+      </div>
+      <div class="episode-card fade-up">
+        <div class="episode-video"><video autoplay muted loop playsinline src="https://pub-3944f87b3d6f44ecbc8424a1952446f6.r2.dev/dataset/d9.mp4"></video></div>
+        <div class="episode-label">Episode 09</div>
+      </div>
+      <div class="episode-card fade-up">
+        <div class="episode-video"><video autoplay muted loop playsinline src="https://pub-3944f87b3d6f44ecbc8424a1952446f6.r2.dev/dataset/d10.mp4"></video></div>
+        <div class="episode-label">Episode 10</div>
+      </div>
+      <div class="episode-card fade-up">
+        <div class="episode-video"><video autoplay muted loop playsinline src="https://pub-3944f87b3d6f44ecbc8424a1952446f6.r2.dev/dataset/d11.mp4"></video></div>
+        <div class="episode-label">Episode 11</div>
+      </div>
+      <div class="episode-card fade-up">
+        <div class="episode-video"><video autoplay muted loop playsinline src="https://pub-3944f87b3d6f44ecbc8424a1952446f6.r2.dev/dataset/d12.mp4"></video></div>
+        <div class="episode-label">Episode 12</div>
+      </div>
+    </div><!-- /episode-grid -->
   </div>
 </section><!-- /dataset -->
 
