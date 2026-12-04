@@ -881,6 +881,7 @@ tbody td:first-child {
   border-radius: var(--r-sm);
 }
 .hdr-gt      { background: rgba(196,166,255,0.1); color: #c4a6ff; }
+.hdr-matrix  { background: var(--accent3-dim);    color: var(--accent3); }
 .hdr-persist { background: var(--accent-dim);     color: var(--accent); }
 .hdr-oasis   { background: var(--accent2-dim);    color: var(--accent2); }
 
@@ -892,7 +893,7 @@ tbody td:first-child {
 
 .comp-row {
   display: grid;
-  grid-template-columns: 220px repeat(3, 1fr);
+  grid-template-columns: 220px repeat(4, 1fr);
   gap: 0.75rem;
   align-items: start;
 }
