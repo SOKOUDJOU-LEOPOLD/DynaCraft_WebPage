@@ -150,11 +150,12 @@
     </div>
     <p class="overview-body fade-up">
       Existing video world-model benchmarks measure how well a model reconstructs the camera-player's own view.
-      <strong>DynaCraft</strong> raises a harder question: what happens when <em>other agents</em> wander the same scene —
-      agents whose actions no model is ever given? We collect ego-camera episodes inside a Craftium/Minetest environment
-      where up to three NPCs navigate the world on their own, then ask three state-of-the-art world models —
-      <strong>Matrix-Game 3.5</strong>, <strong>PERSIST</strong>, and <strong>Oasis</strong>, all fine-tuned on our training split — to roll out 600 frames
-      from real ego actions alone. Neither model was explicitly trained to track foreign agents. That gap is the benchmark.
+      <strong>DynaCraft</strong> asks a different question: when <em>other agents</em> share the scene but no model is ever told what they will do,
+      can a world model still render them believably — keep them present, keep their identity consistent, avoid teleporting or popping them
+      in and out of existence? We collect ego-camera episodes inside a Craftium/Minetest environment where 3–10 autonomous creatures
+      navigate each level independently, then fine-tune three publicly available world models —
+      <strong>Matrix-Game 3.5</strong>, <strong>PERSIST</strong>, and <strong>Oasis</strong> — on this data and roll out 600 frames from real ego actions alone.
+      None of the three is conditioned on the other agents' actions, which is what this evaluation is designed to probe.
     </p>
   </div>
 </section>
@@ -234,14 +235,14 @@
 
     <div class="section-header fade-up">
       <span class="section-label">Evaluation</span>
-      <h2>Three Baselines on DynaCraft eval1</h2>
-      <p>New world, seen creatures — best per metric in bold.</p>
+      <h2>Three Baselines on a Held-Out Split</h2>
+      <p>New world, unseen creature combinations — best per metric in bold.</p>
     </div>
 
     <p class="eval-lead fade-up">
       We evaluate three world models — Matrix-Game 3.5, PERSIST, and Oasis — each fine-tuned on
-      the same training split of seg10k. Every model rolls out 600 frames conditioned only on the
-      real ego action sequence; we compare every frame against the ground-truth recording across
+      the same DynaCraft training split. Every model rolls out 600 frames conditioned only on the
+      real ego action sequence, and we compare every frame against the ground-truth recording across
       five pixel and distributional metrics.
     </p>
 
@@ -271,8 +272,10 @@
 
     <!-- ——— Overall finding ——— -->
     <div class="finding fade-up">
-      <strong>Matrix-Game 3.5 leads on every metric</strong> — its FVD@600 is 2.3× lower than
-      PERSIST and 6.6× lower than Oasis. The advantage is consistent across FID, PSNR, SSIM, and LPIPS.
+      <strong>Matrix-Game 3.5 scores best on every metric we report</strong> — its FVD@600 is roughly 2.3× lower than PERSIST's
+      and 6.6× lower than Oasis's, with the same ordering on FID, PSNR, SSIM, and LPIPS. We treat this as a reproducible
+      ranking under our evaluation protocol, not a claim that any model has solved the underlying agent-tracking problem —
+      see the qualitative rollouts and agent-tracking analysis below for why.
     </div>
 
     <!-- ——— FVD TABLE ——— -->
@@ -412,10 +415,13 @@
     </div>
 
     <p class="comparison-lead fade-up">
-      Three held-out episodes from eval1. Watch how each model handles background agents it was
-      never told about across four columns: GT, Matrix-Game 3.5, PERSIST, and Oasis. Matrix-Game 3.5 produces the most coherent world; PERSIST maintains
-      agent silhouettes longer than Oasis, which tends to let them dissolve within the first
-      100&ndash;200 frames.
+      Three held-out episodes from eval1. Each row shows the ground-truth recording alongside rollouts from all three models,
+      so you can watch how each one handles background agents it was never told about.
+    </p>
+    <p class="comparison-lead fade-up" style="margin-top:0.5rem;">
+      These are illustrative examples, not a quantitative summary (see the agent-tracking metrics above for that).
+      Qualitatively, Matrix-Game 3.5's rollouts tend to look the most visually coherent of the three; PERSIST tends to keep
+      agent silhouettes visible somewhat longer than Oasis, which more often lets them fade out early in the rollout.
     </p>
 
     <!-- Desktop column headers -->
@@ -551,11 +557,11 @@
     </div>
 
     <div class="finding fade-up" style="margin-bottom:3rem;max-width:76ch;margin-left:auto;margin-right:auto;text-align:center">
-      DynaCraft shows that the agent-tracking gap is <strong>real and large</strong> — both world models
-      lose track of uncontrolled agents far more than their pixel metrics suggest.
-      Closing that gap will likely require world models that jointly reason about multiple independent
-      agents, not just the camera-player's own trajectory.
-      We release the dataset and evaluation code to make that challenge reproducible.
+      DynaCraft's results suggest the agent-tracking gap is substantial: all three world models lose track of uncontrolled
+      agents more than their pixel-level metrics alone would suggest. Closing that gap will likely require architectures that
+      jointly reason about multiple independent agents, not just the camera-player's own trajectory — fine-tuning narrows
+      the gap but does not close it. We release the dataset and evaluation code so this comparison is reproducible and
+      extensible to future models.
     </div>
 
     <div class="closing-grid fade-up">
