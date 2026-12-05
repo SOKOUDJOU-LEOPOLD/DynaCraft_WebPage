@@ -9,12 +9,6 @@
   "assets": {
     "directory": "."
   },
-  "r2_buckets": [
-    {
-      "binding": "MEDIA",
-      "bucket_name": "dynacraft-media"
-    }
-  ],
   "compatibility_flags": [
     "nodejs_compat"
   ]
