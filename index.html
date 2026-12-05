@@ -274,8 +274,7 @@
     <div class="finding fade-up">
       <strong>Matrix-Game 3.5 scores best on every metric we report</strong> — its FVD@600 is roughly 2.3× lower than PERSIST's
       and 6.6× lower than Oasis's, with the same ordering on FID, PSNR, SSIM, and LPIPS. We treat this as a reproducible
-      ranking under our evaluation protocol, not a claim that any model has solved the underlying agent-tracking problem —
-      see the qualitative rollouts and agent-tracking analysis below for why.
+      ranking under our evaluation protocol, not a claim that any model has solved the underlying agent-tracking problem.
     </div>
 
     <!-- ——— FVD TABLE ——— -->
@@ -419,7 +418,6 @@
       so you can watch how each one handles background agents it was never told about.
     </p>
     <p class="comparison-lead fade-up" style="margin-top:0.5rem;">
-      These are illustrative examples, not a quantitative summary (see the agent-tracking metrics above for that).
       Qualitatively, Matrix-Game 3.5's rollouts tend to look the most visually coherent of the three; PERSIST tends to keep
       agent silhouettes visible somewhat longer than Oasis, which more often lets them fade out early in the rollout.
     </p>
@@ -557,8 +555,8 @@
     </div>
 
     <div class="finding fade-up" style="margin-bottom:3rem;max-width:76ch;margin-left:auto;margin-right:auto;text-align:center">
-      DynaCraft's results suggest the agent-tracking gap is substantial: all three world models lose track of uncontrolled
-      agents more than their pixel-level metrics alone would suggest. Closing that gap will likely require architectures that
+      DynaCraft's results suggest a substantial gap remains: all three world models struggle to keep uncontrolled agents
+      consistently present and coherent across the full rollout. Closing that gap will likely require architectures that
       jointly reason about multiple independent agents, not just the camera-player's own trajectory — fine-tuning narrows
       the gap but does not close it. We release the dataset and evaluation code so this comparison is reproducible and
       extensible to future models.
