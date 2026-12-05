@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "dynacraft-webpage",
+  "main": "_worker.js",
   "compatibility_date": "2026-12-04",
   "observability": {
     "enabled": true
@@ -8,6 +9,12 @@
   "assets": {
     "directory": "."
   },
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "dynacraft-media"
+    }
+  ],
   "compatibility_flags": [
     "nodejs_compat"
   ]
